@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="PC Service/PC Service.csproj" Id="005f29ac-4545-41f6-84a0-587a98e54dd4">
+    <BuildDependency Project="PCService.infrastracture/PCService.infrastracture.csproj" />
+  </Project>
+  <Project Path="PcService.API/PcService.api.csproj" />
+  <Project Path="PCService.domain/PCService.domain.csproj" />
+  <Project Path="PCService.infrastracture/PCService.infrastracture.csproj" />
+</Solution>

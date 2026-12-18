@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{005F29AC-4545-41F6-84A0-587A98E54DD4}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PC_Service</RootNamespace>
+    <AssemblyName>PC Service</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Net.Http.Json" Version="8.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ApiClient.cs" />
+    <Compile Include="Views\InventoryAndTools\EquipmentLoansForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\ManageServiceRequest\RecordEntryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\ManageServiceRequest\ServiceManagementForm.cs" SubType="Form" />
+    <Compile Include="Views\ManageServiceTypes\SimpleServiceForm.cs" SubType="Form" />
+    <Compile Include="Views\ManageBranches\SimpleBranchForm.cs" SubType="Form" />
+    <Compile Include="Views\MyAssignment\AssignTechnicianForm.cs" SubType="Form" />
+    <Compile Include="Views\InventoryAndTools\InventoryManagementForm.cs" SubType="Form" />
+    <Compile Include="Views\ManageAccounts\PasswordResetForm.cs" SubType="Form" />
+    <Compile Include="Views\InventoryAndTools\InventoryItemEditorForm.cs" SubType="Form" />
+    <Compile Include="Views\InventoryAndTools\InventoryMovementForm.cs" SubType="Form" />
+    <Compile Include="Views\CustomerLoyalty\CustomerLoyaltyForm.cs" SubType="Form" />
+    <Compile Include="Views\CustomerLoyalty\LoyaltyPointsForm.cs" SubType="Form" />
+    <Compile Include="Views\ViewServiceHistory\ServiceHistoryForm.cs" SubType="Form" />
+    <Compile Include="Views\MyAssignment\TechnicianAssignmentsViewForm.cs" SubType="Form" />
+    <Compile Include="Views\ManageSubscription\SubscriptionTermsForm.cs" SubType="Form" />
+    <Compile Include="Views\ManageSubscription\SubscriptionEditorForm.cs" SubType="Form" />
+    <Compile Include="Views\TermsAndConditions\TermsEditorForm.cs" SubType="Form" />
+    <Compile Include="Views\ManagePayment\PaymentForm.cs" SubType="Form" />
+    <Compile Include="Views\GenerateReport\SalesReportsForm.cs" SubType="Form" />
+    <Compile Include="Views\ManageAccounts\UserManagementForm.cs" SubType="Form" />
+    <Compile Include="Views\ManageAccounts\UserAccountEditorForm.cs" SubType="Form" />
+    <Compile Include="Shared\ManagementModels.cs" />
+    <Compile Include="Views\ViewDashboard\DashboardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\ViewDashboard\DashboardForm.Designer.cs">
+      <DependentUpon>DashboardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Login\Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Login\Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RoleBasedAccess.cs" />
+    <EmbeddedResource Include="Views\Login\Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Shared\Theme.cs" />
+    <Compile Include="Shared\RoleMenu.cs" />
+    <Compile Include="Services\NavigationController.cs" />
+    <Compile Include="Services\ScreenFactoryRegistry.cs" />
+    <Compile Include="Services\DashboardController.cs" />
+    <Compile Include="Services\ServiceRequestsController.cs" />
+    <Compile Include="Services\PaymentsController.cs" />
+    <Compile Include="Services\InquiriesController.cs" />
+    <Compile Include="Services\FeedbackComplaintsController.cs" />
+    <Compile Include="Services\ServiceTypesController.cs" />
+    <Compile Include="Services\ServiceHistoryController.cs" />
+    <Compile Include="Services\InventoryController.cs" />
+    <Compile Include="Services\CustomerLoyaltyController.cs" />
+    <Compile Include="Services\ReportsController.cs" />
+    <Compile Include="Services\MyAssignmentsController.cs" />
+    <Compile Include="Services\BranchesController.cs" />
+    <Compile Include="Services\UsersController.cs" />
+    <Compile Include="Services\SubscriptionsController.cs" />
+    <Compile Include="Services\TermsController.cs" />
+    <Compile Include="Shared\SharedComponents.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Shared\ChartComponents.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Shared\CrmSharedComponents.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Shared\MainShell.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\ManageBranches\BranchesView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ManageAccounts\UsersView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ManageAdminAccounts\ManageAdminAccountsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ManageManagerAccounts\ManageManagerAccountsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ManageAccountStaffTechnician\ManageStaffTechnicianAccountsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ManageSubscription\SubscriptionsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\AuditLog\AuditLogView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\TermsAndConditions\TermsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ManageSubscription\MySubscriptionView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ViewDashboard\DashboardView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ManageServiceTypes\ServiceTypesView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ViewServiceHistory\ServiceHistoryView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\InventoryAndTools\InventoryView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ViewTools\ViewToolsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\RetentionManagement\RetentionManagementView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\CustomerLoyalty\CustomerLoyaltyView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\GenerateReport\SalesReportView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\GenerateReport\GenerateReportView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\MyAssignment\MyAssignmentsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ManageServiceRequest\ServiceRequestsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ManagePayment\PaymentsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Inquiries\InquiriesView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\RecordFeedbackAndComplaints\FeedbackComplaintsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UiTheme.cs" />
+    <Compile Include="Views\ManageServiceRequest\RepairWorkflowForms.cs" SubType="Form" />
+    <Compile Include="Views\CustomerLoyalty\LoyaltyEnrollmentForm.cs" SubType="Form" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

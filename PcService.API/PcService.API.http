@@ -1,0 +1,283 @@
+
+@PCService.API_HostAddress = https://localhost:7272
+
+### OPENAPI DOCUMENT (available in Development)
+GET {{PCService.API_HostAddress}}/openapi/v1.json
+
+### CREATE COMPANY
+POST {{PCService.API_HostAddress}}/api/companies
+Content-Type: application/json
+
+{
+  "companyCode": "COMP001",
+  "companyName": "ABC Computer Services",
+  "isActive": true
+}
+
+### GET ALL COMPANIES
+GET {{PCService.API_HostAddress}}/api/companies
+
+### GET COMPANY BY ID
+GET {{PCService.API_HostAddress}}/api/companies/1
+
+### CREATE MASTER DEVICE
+POST {{PCService.API_HostAddress}}/api/devices
+Content-Type: application/json
+
+{
+  "companyId": 1,
+  "deviceCode": "DEV001",
+  "deviceName": "Main PC",
+  "isActive": true
+}
+
+### LIST TENANT INVENTORY ITEMS
+GET {{PCService.API_HostAddress}}/api/companies/1/inventory-items
+Accept: application/json
+
+### CREATE TENANT INVENTORY ITEM
+POST {{PCService.API_HostAddress}}/api/companies/1/inventory-items
+Content-Type: application/json
+
+{
+  "itemName": "Demo Product",
+  "category": "Accessories",
+  "sku": "PROD001",
+  "quantityInStock": 10,
+  "reorderLevel": 2,
+  "unitPrice": 99.50,
+  "isActive": true
+}
+
+### CHECK TENANT DATA COUNTS FOR COMPANY 1
+GET {{PCService.API_HostAddress}}/api/companies/1/tenant-status
+Accept: application/json
+
+### CHECK TENANT DATA COUNTS FOR COMPANY 3
+GET {{PCService.API_HostAddress}}/api/companies/3/tenant-status
+Accept: application/json
+
+### CREATE CRM CUSTOMER
+POST {{PCService.API_HostAddress}}/api/companies/1/customers
+Content-Type: application/json
+
+{
+  "fullName": "Juan Dela Cruz",
+  "contactNumber": "09171234567",
+  "email": "juan@example.com",
+  "address": "Davao City"
+}
+
+### LIST CRM CUSTOMERS
+GET {{PCService.API_HostAddress}}/api/companies/1/customers
+Accept: application/json
+
+### CREATE SUPPLIER IN COMPANY 1
+POST {{PCService.API_HostAddress}}/api/companies/1/suppliers
+Content-Type: application/json
+
+{
+  "supplierCode": "SUP001",
+  "supplierName": "Davao Tech Supply",
+  "contactPerson": "Carlos Reyes",
+  "contactNumber": "09175551234",
+  "emailAddress": "sales@example.com",
+  "address": "Davao City",
+  "isActive": true
+}
+
+### LIST SUPPLIERS FOR COMPANY 1
+GET {{PCService.API_HostAddress}}/api/companies/1/suppliers
+Accept: application/json
+
+### CREATE SUPPLIER IN COMPANY 3
+POST {{PCService.API_HostAddress}}/api/companies/3/suppliers
+Content-Type: application/json
+
+{
+  "supplierCode": "SUP001",
+  "supplierName": "Cebu Office Supply",
+  "contactPerson": "Ana Lim",
+  "contactNumber": "09186667777",
+  "emailAddress": "sales@example.com",
+  "address": "Cebu City",
+  "isActive": true
+}
+
+### LIST SUPPLIERS FOR COMPANY 3
+GET {{PCService.API_HostAddress}}/api/companies/3/suppliers
+Accept: application/json
+
+###
+### ===== MULTI-TENANT ENDPOINTS (Simplified Routing) =====
+###
+
+### TEST TENANT CONNECTION FOR COMPANY 1
+GET {{PCService.API_HostAddress}}/test-tenant/1
+Accept: application/json
+
+### TEST TENANT CONNECTION FOR COMPANY 3
+GET {{PCService.API_HostAddress}}/test-tenant/3
+Accept: application/json
+
+###
+### ===== TENANT CUSTOMERS =====
+###
+
+### CREATE CUSTOMER IN COMPANY 1
+POST {{PCService.API_HostAddress}}/tenant/1/customers
+Content-Type: application/json
+
+{
+  "fullName": "Juan Dela Cruz",
+  "contactNumber": "09171234567",
+  "email": "juan@example.com",
+  "address": "Davao City",
+  "createdAt": "2026-09-09T16:45:00"
+}
+
+### LIST CUSTOMERS FOR COMPANY 1
+GET {{PCService.API_HostAddress}}/tenant/1/customers
+Accept: application/json
+
+### CREATE CUSTOMER IN COMPANY 3
+POST {{PCService.API_HostAddress}}/tenant/3/customers
+Content-Type: application/json
+
+{
+  "fullName": "Maria Santos",
+  "contactNumber": "09181234567",
+  "email": "maria@example.com",
+  "address": "Cebu City",
+  "createdAt": "2026-09-09T16:56:00"
+}
+
+### LIST CUSTOMERS FOR COMPANY 3
+GET {{PCService.API_HostAddress}}/tenant/3/customers
+Accept: application/json
+
+###
+### ===== TENANT SERVICE REQUESTS =====
+###
+
+### CREATE SERVICE REQUEST IN COMPANY 1
+POST {{PCService.API_HostAddress}}/tenant/1/service-requests
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "deviceId": 1,
+  "repairStatusId": 1,
+  "requestNumber": "SR-2026-001",
+  "problemDescription": "PC not starting",
+  "estimatedCost": 500.00,
+  "isActive": true,
+  "createdAt": "2026-09-10T10:00:00"
+}
+
+### LIST SERVICE REQUESTS FOR COMPANY 1
+GET {{PCService.API_HostAddress}}/tenant/1/service-requests
+Accept: application/json
+
+### CREATE SERVICE REQUEST IN COMPANY 3
+POST {{PCService.API_HostAddress}}/tenant/3/service-requests
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "deviceId": 1,
+  "repairStatusId": 1,
+  "requestNumber": "SR-2026-001",
+  "problemDescription": "Monitor display issues",
+  "estimatedCost": 750.00,
+  "isActive": true,
+  "createdAt": "2026-09-10T14:30:00"
+}
+
+### LIST SERVICE REQUESTS FOR COMPANY 3
+GET {{PCService.API_HostAddress}}/tenant/3/service-requests
+Accept: application/json
+
+###
+### ===== TENANT INVENTORY ITEMS =====
+###
+
+### CREATE INVENTORY ITEM IN COMPANY 1
+POST {{PCService.API_HostAddress}}/tenant/1/inventory-items
+Content-Type: application/json
+
+{
+  "itemName": "Hard Drive 1TB",
+  "category": "Storage",
+  "sku": "PROD001",
+  "quantityInStock": 25,
+  "reorderLevel": 5,
+  "unitPrice": 2500.00,
+  "isActive": true,
+  "createdAt": "2026-09-05T08:00:00"
+}
+
+### LIST INVENTORY ITEMS FOR COMPANY 1
+GET {{PCService.API_HostAddress}}/tenant/1/inventory-items
+Accept: application/json
+
+### CREATE INVENTORY ITEM IN COMPANY 3
+POST {{PCService.API_HostAddress}}/tenant/3/inventory-items
+Content-Type: application/json
+
+{
+  "itemName": "RAM 16GB DDR4",
+  "category": "Memory",
+  "sku": "PROD002",
+  "quantityInStock": 50,
+  "reorderLevel": 10,
+  "unitPrice": 3500.00,
+  "isActive": true,
+  "createdAt": "2026-09-05T09:30:00"
+}
+
+### LIST INVENTORY ITEMS FOR COMPANY 3
+GET {{PCService.API_HostAddress}}/tenant/3/inventory-items
+Accept: application/json
+
+###
+### ===== TENANT SUPPLIERS =====
+###
+
+### CREATE SUPPLIER IN COMPANY 1
+POST {{PCService.API_HostAddress}}/tenant/1/suppliers
+Content-Type: application/json
+
+{
+  "supplierCode": "SUP001",
+  "supplierName": "Davao Tech Supply",
+  "contactPerson": "Carlos Reyes",
+  "contactNumber": "09175551234",
+  "emailAddress": "sales@davaotechsupply.com",
+  "address": "Davao City",
+  "isActive": true,
+  "createdAt": "2026-09-10T09:00:00"
+}
+
+### LIST SUPPLIERS FOR COMPANY 1
+GET {{PCService.API_HostAddress}}/tenant/1/suppliers
+Accept: application/json
+
+### CREATE SUPPLIER IN COMPANY 3
+POST {{PCService.API_HostAddress}}/tenant/3/suppliers
+Content-Type: application/json
+
+{
+  "supplierCode": "SUP001",
+  "supplierName": "Cebu Office Supply",
+  "contactPerson": "Ana Lim",
+  "contactNumber": "09186667777",
+  "emailAddress": "sales@cebuofficesupply.com",
+  "address": "Cebu City",
+  "isActive": true,
+  "createdAt": "2026-09-10T13:20:00"
+}
+
+### LIST SUPPLIERS FOR COMPANY 3
+GET {{PCService.API_HostAddress}}/tenant/3/suppliers
+Accept: application/json
